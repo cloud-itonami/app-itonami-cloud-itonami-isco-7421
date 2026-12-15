@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7421
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.electronicsrepairservicecoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7421")
+  (:iri-base "https://itonami.cloud/ns/electronics-repair-service-coordination#")
+
+  (class :electronics-repair-service-coordination/ServiceCall
+    (:extends [:kotoba/Resource])
+    (:implements [:electronics-repair-service-coordination/DomainGovernedArtifact])
+    (:primary-key :electronics-repair-service-coordination/serviceCallId)
+    (:required [:electronics-repair-service-coordination/serviceCallId :electronics-repair-service-coordination/customerName :electronics-repair-service-coordination/deviceType :electronics-repair-service-coordination/faultDescription :electronics-repair-service-coordination/priorityLevel :electronics-repair-service-coordination/openedAt :electronics-repair-service-coordination/resolvedAt :electronics-repair-service-coordination/decisionId])
+    (:invariant "Every dispatch or parts order must pass through a governor decision before execution; no action may bypass the governor gate.")
+    (:meaning "governor"))
+
+  (class :electronics-repair-service-coordination/Technician
+    (:extends [:kotoba/Resource])
+    (:implements [:electronics-repair-service-coordination/DomainGovernedArtifact])
+    (:primary-key :electronics-repair-service-coordination/technicianId)
+    (:required [:electronics-repair-service-coordination/technicianId :electronics-repair-service-coordination/displayName :electronics-repair-service-coordination/certificationLevel :electronics-repair-service-coordination/specializations :electronics-repair-service-coordination/currentAvailability :electronics-repair-service-coordination/lastActiveAt :electronics-repair-service-coordination/serviceCallId :electronics-repair-service-coordination/dispatchId])
+    (:invariant "The actor state machine must follow the sequence :intake -> :advise -> :govern -> :decide -> :commit, with :request-approval as the escalati")
+    (:meaning "actor"))
+
+  (class :electronics-repair-service-coordination/PartsOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:electronics-repair-service-coordination/DomainGovernedArtifact])
+    (:primary-key :electronics-repair-service-coordination/partsOrderId)
+    (:required [:electronics-repair-service-coordination/partsOrderId :electronics-repair-service-coordination/componentSku :electronics-repair-service-coordination/quantity :electronics-repair-service-coordination/estimatedCost :electronics-repair-service-coordination/orderedAt :electronics-repair-service-coordination/deliveredAt :electronics-repair-service-coordination/isDelivered :electronics-repair-service-coordination/serviceCallId :electronics-repair-service-coordination/dispatchId])
+    (:invariant "Advisor recommendations must be produced before governor evaluation and must include a confidence score and suggested action.")
+    (:meaning "advisor"))
+
+  (class :electronics-repair-service-coordination/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:electronics-repair-service-coordination/DomainGovernedArtifact])
+    (:primary-key :electronics-repair-service-coordination/decisionId)
+    (:required [:electronics-repair-service-coordination/decisionId :electronics-repair-service-coordination/decisionOutcome :electronics-repair-service-coordination/governorRationale :electronics-repair-service-coordination/decidedAt :electronics-repair-service-coordination/requiresHumanReview])
+    (:invariant "Parts orders must be placed before dispatch when the service call requires component replacement; delivery must be confirmed before dispatch")
+    (:meaning "coordinator"))
+
+  (class :electronics-repair-service-coordination/FieldDispatch
+    (:extends [:kotoba/Resource])
+    (:implements [:electronics-repair-service-coordination/DomainGovernedArtifact])
+    (:primary-key :electronics-repair-service-coordination/dispatchId)
+    (:required [:electronics-repair-service-coordination/dispatchId :electronics-repair-service-coordination/dispatchStatus :electronics-repair-service-coordination/estimatedTravelMinutes :electronics-repair-service-coordination/dispatchedAt :electronics-repair-service-coordination/completedAt])
+    (:invariant "Technician availability and certification level must be validated at dispatch time; expired certifications block dispatch assignment.")
+    (:meaning "safety-monitor"))
+
+  (relation :electronics-repair-service-coordination/serviceCallAssignedToTechnician
+    (:from :electronics-repair-service-coordination/ServiceCall)
+    (:to :electronics-repair-service-coordination/Technician)
+    (:foreign-key :electronics-repair-service-coordination/serviceCallId))
+
+  (relation :electronics-repair-service-coordination/serviceCallRequiresParts
+    (:from :electronics-repair-service-coordination/ServiceCall)
+    (:to :electronics-repair-service-coordination/PartsOrder)
+    (:foreign-key :electronics-repair-service-coordination/serviceCallId))
+
+  (relation :electronics-repair-service-coordination/dispatchLinksTechnicianToServiceCall
+    (:from :electronics-repair-service-coordination/FieldDispatch)
+    (:to :electronics-repair-service-coordination/Technician)
+    (:foreign-key :electronics-repair-service-coordination/dispatchId))
+
+  (relation :electronics-repair-service-coordination/governorDecisionGovernsServiceCall
+    (:from :electronics-repair-service-coordination/GovernorDecision)
+    (:to :electronics-repair-service-coordination/ServiceCall)
+    (:foreign-key :electronics-repair-service-coordination/decisionId))
+
+  (relation :electronics-repair-service-coordination/dispatchRequiresPartsOrder
+    (:from :electronics-repair-service-coordination/FieldDispatch)
+    (:to :electronics-repair-service-coordination/PartsOrder)
+    (:foreign-key :electronics-repair-service-coordination/dispatchId))
+
+  (action :electronics-repair-service-coordination/open-service-call
+    (:target :electronics-repair-service-coordination/ServiceCall)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new service call record from customer intake data."))
+
+  (action :electronics-repair-service-coordination/dispatch-technician
+    (:target :electronics-repair-service-coordination/FieldDispatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assign an available technician to a service call and create a dispatch record."))
+
+  (action :electronics-repair-service-coordination/order-replacement-parts
+    (:target :electronics-repair-service-coordination/PartsOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Place a parts order linked to a service call requiring component replacement."))
+
+  (action :electronics-repair-service-coordination/record-governor-decision
+    (:target :electronics-repair-service-coordination/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a governor approval, rejection, or escalation decision to the audit ledger."))
+
+  (action :electronics-repair-service-coordination/complete-service-call
+    (:target :electronics-repair-service-coordination/ServiceCall)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a service call as resolved after all dispatches and parts orders are fulfilled."))
+
+)
