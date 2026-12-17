@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Technician } from './Technician.js';
-import type { PartsOrder } from './PartsOrder.js';
-import type { GovernorDecision } from './GovernorDecision.js';
+import type { Isco7421ConceptNode } from './Isco7421ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ServiceCall {
+export namespace Isco7421CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'customerName'
-    | 'decisionId'
-    | 'deviceType'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
-    | 'faultDescription'
     | 'governanceStatus'
-    | 'openedAt'
-    | 'priorityLevel'
-    | 'resolvedAt'
-    | 'serviceCallId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedTechnicians: Technician.ObjectSet;
-    readonly governorDecisions: $SingleLinkAccessor<GovernorDecision>;
-    readonly requiredPartsOrders: PartsOrder.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco7421ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,21 +58,9 @@ export namespace ServiceCall {
     /**
      *   property status: active
      *
-     *   display name: 'CustomerName'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly customerName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DecisionId'
-     */
-    readonly decisionId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DeviceType'
-     */
-    readonly deviceType: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,39 +76,39 @@ export namespace ServiceCall {
     /**
      *   property status: active
      *
-     *   display name: 'FaultDescription'
-     */
-    readonly faultDescription: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OpenedAt'
+     *   display name: 'MappingRelation'
      */
-    readonly openedAt: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PriorityLevel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly priorityLevel: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResolvedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly resolvedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceCallId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly serviceCallId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,35 +124,35 @@ export namespace ServiceCall {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ServiceCall, ServiceCall.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7421CrosswalkEdge, Isco7421CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceCall.Props = keyof ServiceCall.Props,
-  > = $Osdk.Instance<ServiceCall, OPTIONS, K>;
+    K extends keyof Isco7421CrosswalkEdge.Props = keyof Isco7421CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco7421CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ServiceCall.Props = keyof ServiceCall.Props,
+    K extends keyof Isco7421CrosswalkEdge.Props = keyof Isco7421CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ServiceCall extends $ObjectTypeDefinition {
+export interface Isco7421CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ServiceCall';
-  primaryKeyApiName: 'serviceCallId';
+  apiName: 'Isco7421CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ServiceCall.ObjectSet;
-    props: ServiceCall.Props;
-    linksType: ServiceCall.Links;
-    strictProps: ServiceCall.StrictProps;
-    requiredProps: 'serviceCallId';
-    apiName: 'ServiceCall';
-    description: 'A customer-initiated electronics repair request tracked from intake through resolution.';
-    displayName: 'Service Call';
+    objectSet: Isco7421CrosswalkEdge.ObjectSet;
+    props: Isco7421CrosswalkEdge.Props;
+    linksType: Isco7421CrosswalkEdge.Links;
+    strictProps: Isco7421CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco7421CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-7421 concepts to external registries.';
+    displayName: 'ISCO-7421 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -164,20 +160,30 @@ export interface ServiceCall extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedTechnicians: $ObjectMetadata.Link<Technician, true>;
-      governorDecisions: $ObjectMetadata.Link<GovernorDecision, false>;
-      requiredPartsOrders: $ObjectMetadata.Link<PartsOrder, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco7421ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'serviceCallId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,21 +193,9 @@ export interface ServiceCall extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CustomerName'
+       *   display name: 'CrosswalkEdgeId'
        */
-      customerName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DecisionId'
-       */
-      decisionId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DeviceType'
-       */
-      deviceType: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,39 +211,39 @@ export interface ServiceCall extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FaultDescription'
-       */
-      faultDescription: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OpenedAt'
+       *   display name: 'MappingRelation'
        */
-      openedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PriorityLevel'
+       *   display name: 'OntologyVerificationState'
        */
-      priorityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResolvedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      resolvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceCallId'
+       *   display name: 'TargetConceptCode'
        */
-      serviceCallId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -263,21 +257,21 @@ export interface ServiceCall extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ServiceCall';
+    rid: 'ri.Isco7421CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'serviceCallId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ServiceCall = {
+export const Isco7421CrosswalkEdge = {
   type: 'object',
-  apiName: 'ServiceCall',
+  apiName: 'Isco7421CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'serviceCallId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ServiceCall',
+    rid: 'ri.Isco7421CrosswalkEdge',
   },
-} satisfies ServiceCall & { internalDoNotUseMetadata: { rid: string } } as ServiceCall;
+} satisfies Isco7421CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco7421CrosswalkEdge;

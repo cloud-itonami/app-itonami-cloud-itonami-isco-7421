@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ServiceCall } from './ServiceCall.js';
-import type { FieldDispatch } from './FieldDispatch.js';
+import type { Isco7421SchemeEntry } from './Isco7421SchemeEntry.js';
+import type { Isco7421CrosswalkEdge } from './Isco7421CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,59 +16,60 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace Technician {
+export namespace Isco7421ConceptNode {
   export type PropertyKeys =
-    | 'certificationLevel'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'currentAvailability'
-    | 'dispatchId'
-    | 'displayName'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastActiveAt'
-    | 'serviceCallId'
-    | 'specializations'
-    | 'technicianId'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly dispatchRecords: $SingleLinkAccessor<FieldDispatch>;
-    readonly relatedServiceCalls: $SingleLinkAccessor<ServiceCall>;
+    readonly crosswalkEdges: Isco7421CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco7421SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CertificationLevel'
+     *   display name: 'CanonicalLabel'
      */
-    readonly certificationLevel: $PropType['string'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CurrentAvailability'
-     */
-    readonly currentAvailability: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DispatchId'
-     */
-    readonly dispatchId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DisplayName'
-     */
-    readonly displayName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -90,27 +91,33 @@ export namespace Technician {
     /**
      *   property status: active
      *
-     *   display name: 'LastActiveAt'
+     *   display name: 'HierarchyDepth'
      */
-    readonly lastActiveAt: $PropType['timestamp'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ServiceCallId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly serviceCallId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Specializations'
+     *   display name: 'ParentConceptCode'
      */
-    readonly specializations: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TechnicianId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly technicianId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -126,35 +133,35 @@ export namespace Technician {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<Technician, Technician.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7421ConceptNode, Isco7421ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof Technician.Props = keyof Technician.Props,
-  > = $Osdk.Instance<Technician, OPTIONS, K>;
+    K extends keyof Isco7421ConceptNode.Props = keyof Isco7421ConceptNode.Props,
+  > = $Osdk.Instance<Isco7421ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof Technician.Props = keyof Technician.Props,
+    K extends keyof Isco7421ConceptNode.Props = keyof Isco7421ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface Technician extends $ObjectTypeDefinition {
+export interface Isco7421ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'Technician';
-  primaryKeyApiName: 'technicianId';
+  apiName: 'Isco7421ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: Technician.ObjectSet;
-    props: Technician.Props;
-    linksType: Technician.Links;
-    strictProps: Technician.StrictProps;
-    requiredProps: 'technicianId';
-    apiName: 'Technician';
-    description: 'An electronics mechanic and servicer registered in the crew roster with skills, certifications, and availability.';
-    displayName: 'Technician';
+    objectSet: Isco7421ConceptNode.ObjectSet;
+    props: Isco7421ConceptNode.Props;
+    linksType: Isco7421ConceptNode.Links;
+    strictProps: Isco7421ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isco7421ConceptNode';
+    description: 'Deterministic classification node implementing oac.ShokugyoGyoseiBunrui.';
+    displayName: 'ISCO-7421 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,49 +169,49 @@ export interface Technician extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      dispatchRecords: $ObjectMetadata.Link<FieldDispatch, false>;
-      relatedServiceCalls: $ObjectMetadata.Link<ServiceCall, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isco7421CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco7421SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'technicianId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CertificationLevel'
+       *   display name: 'CanonicalLabel'
        */
-      certificationLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CurrentAvailability'
-       */
-      currentAvailability: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DispatchId'
-       */
-      dispatchId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DisplayName'
-       */
-      displayName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -226,27 +233,33 @@ export interface Technician extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastActiveAt'
+       *   display name: 'HierarchyDepth'
        */
-      lastActiveAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ServiceCallId'
+       *   display name: 'OntologyVerificationState'
        */
-      serviceCallId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Specializations'
+       *   display name: 'ParentConceptCode'
        */
-      specializations: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TechnicianId'
+       *   display name: 'RepositoryAnchorId'
        */
-      technicianId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +273,21 @@ export interface Technician extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.Technician';
+    rid: 'ri.Isco7421ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'technicianId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const Technician = {
+export const Isco7421ConceptNode = {
   type: 'object',
-  apiName: 'Technician',
+  apiName: 'Isco7421ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'technicianId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.Technician',
+    rid: 'ri.Isco7421ConceptNode',
   },
-} satisfies Technician & { internalDoNotUseMetadata: { rid: string } } as Technician;
+} satisfies Isco7421ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isco7421ConceptNode;
